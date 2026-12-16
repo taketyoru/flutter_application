@@ -1,29 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/firstpage.dart';
-import 'package:flutter_application_1/homepage.dart';
 
+class SecondPage extends StatelessWidget {
+  const SecondPage({super.key});
 
-class SecondPage extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title : Text("ページ(2)")
-      ),
-      body : Center(
-        child: TextButton(
-          child: Text("最初のページに戻る"),
-          // （1） 最初の画面に戻る
-          onPressed: (){
-            Navigator.push(context, MaterialPageRoute(
-              builder: (context) => HomePage()
-            
-            //トップ画面に戻る
-            //Navigator.popUntil(context, (route) => route.isFirst));
-            )); 
-          },
+      appBar: AppBar(title: Text("ガチャ画面")),
+      body: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton(
+              child: Text("もう一度ガチャを引く"),
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const SecondPage()),
+                );
+              },
+            ),
+            TextButton(
+              child: Text("ホームに戻る"),
+              onPressed: () {
+                Navigator.popUntil(context, (route) => route.isFirst);
+              },
+            ),
+          ],
         ),
-      )
+      ),
     );
   }
 }

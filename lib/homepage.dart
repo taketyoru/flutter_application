@@ -10,7 +10,7 @@ class HomePage extends StatelessWidget{
       ),
       body: Center(
         child: TextButton(
-          child: Text("1ページ目に遷移する"),
+          child: Text("ガチャを引く"),
           onPressed: (){
             // （1） 指定した画面に遷移する
             Navigator.push(context, MaterialPageRoute(

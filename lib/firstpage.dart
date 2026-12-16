@@ -7,11 +7,11 @@ class FirstPage extends StatelessWidget{
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title : Text("ページ(1)")
+        title : Text("選択画面")
       ),
       body : Center(
         child: TextButton(
-          child: Text("次のページに進む"),
+          child: Text("10連で引く"),
           // （1） 次の画面に進む
           onPressed: (){
             Navigator.push(context, MaterialPageRoute(
